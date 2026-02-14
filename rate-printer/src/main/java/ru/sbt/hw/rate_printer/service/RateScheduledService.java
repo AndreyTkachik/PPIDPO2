@@ -14,7 +14,7 @@ import java.time.format.DateTimeFormatter;
 public class RateScheduledService {
 
     private final RestTemplate restTemplate;
-    private final String PROVIDER_URL = "http://localhost:8081/api/rate";
+    private final String PROVIDER_URL = "http://currency-rate-provider/api/rate";
     private final Logger logger = LoggerFactory.getLogger(RateScheduledService.class);
 
     public RateScheduledService(RestTemplate restTemplate) {
