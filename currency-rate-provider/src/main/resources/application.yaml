@@ -1,6 +1,11 @@
 spring:
   application:
     name: currency-rate-provider
+  cloud:
+    zookeeper:
+      connect-string: localhost:2181
+      discovery:
+        enabled: true
 
 server:
-  port: 8081
+  port: 8083

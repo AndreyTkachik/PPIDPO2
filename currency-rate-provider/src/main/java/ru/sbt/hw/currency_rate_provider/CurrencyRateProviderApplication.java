@@ -2,8 +2,10 @@ package ru.sbt.hw.currency_rate_provider;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 
 @SpringBootApplication
+@EnableDiscoveryClient
 public class CurrencyRateProviderApplication {
 
 	public static void main(String[] args) {
