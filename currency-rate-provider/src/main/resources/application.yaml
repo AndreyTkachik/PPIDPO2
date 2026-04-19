@@ -3,9 +3,11 @@ spring:
     name: currency-rate-provider
   cloud:
     zookeeper:
-      connect-string: localhost:2181
+      connect-string: ${ZOOKEEPER_URL:localhost:2181}
       discovery:
         enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
 
 management:
   endpoints:
@@ -23,4 +25,5 @@ management:
       application: ${spring.application.name}
 
 server:
-  port: 8083
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful

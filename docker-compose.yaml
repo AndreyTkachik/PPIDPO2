@@ -1,5 +1,26 @@
 version: '3'
 services:
+  zookeeper:
+    image: zookeeper:3.8
+    ports:
+      - "2181:2181"
+
+  currency-rate-provider:
+    build: ./currency-rate-provider
+    environment:
+      - ZOOKEEPER_URL=zookeeper:2181
+      - SERVER_PORT=8083
+    depends_on:
+      - zookeeper
+
+  rate-printer:
+    build: ./rate-printer
+    environment:
+      - ZOOKEEPER_URL=zookeeper:2181
+      - SERVER_PORT=8082
+    depends_on:
+      - zookeeper
+
   postgres:
     image: postgres:15
     environment:
